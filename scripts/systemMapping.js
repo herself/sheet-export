@@ -1,5 +1,6 @@
 const systemMapping = function () {
     return  {
+        "arm5e": { "player": ["player", "npc"], "npc": [] },
         "dnd5e":{
             "player": "character",
             "npc": "npc"
@@ -59,6 +60,7 @@ const systemMapping = function () {
 
 const systemMappingSheet = function () {
     return {
+        "arm5e": { "player": "player", "npc": "player" },
         "dnd5e":{
             "character": "player",
             "npc": "npc"

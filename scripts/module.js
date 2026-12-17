@@ -395,10 +395,18 @@ class SheetExportconfig extends FormApplication {
 			}
 			pdf.registerFontkit(fontkit);
 			console.log(pdf);
+			const fontUtf = game.settings.get("sheet-export", "defaultFontFamily");
+			const fonUtfUrl = `/modules/sheet-export/mappings/${fontUtf}`;
+
+			const fontUtfUrl = foundry.utils.getRoute(fonUtfUrl);
+			const fontUtfBuffer = await fetch(fontUtfUrl).then(res => res.arrayBuffer());
+			const font = await pdf.embedFont(fontUtfBuffer);
+			console.log(font, fontUtfUrl);
 			let form = null;
 			let fields = null;
 			try {
 				form = pdf.getForm();
+				mappingClass.prepareForm?.(pdf, form, font, pfdFileIndex);
 				console.log(form);
 				fields = form.getFields()
 				console.log(fields);
@@ -422,13 +430,6 @@ class SheetExportconfig extends FormApplication {
 			rowPdfTitle.prepend(pdfTitle);
 
 			inputForm.appendChild(rowPdfTitle);
-			const fontUtf = game.settings.get("sheet-export", "defaultFontFamily");
-			const fonUtfUrl = `/modules/sheet-export/mappings/${fontUtf}`;
-
-			const fontUtfUrl = foundry.utils.getRoute(fonUtfUrl);
-			const fontUtfBuffer = await fetch(fontUtfUrl).then(res => res.arrayBuffer());
-			const font = await pdf.embedFont(fontUtfBuffer);
-			console.log(font, fontUtfUrl);
 
 			//const font = await pdf.embedFont(StandardFonts.Helvetica);
 

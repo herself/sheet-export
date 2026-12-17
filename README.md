@@ -14,6 +14,7 @@ At the moment the module manages:
 
 | Game System     | Version    | Release | Sheets | Mantainer                             | Description                                                                           |
 | ----------------- | ------------ | --------- | -------- | --------------------------------------- | --------------------------------------------------------------------------------------- |
+| arm5e | standard | latest | PC, NPC | | [Four-page Ars Magica Fifth Edition character form](https://germanitas.org/rpg/germ/downloads.html). The PDF grants permission to photocopy for personal use; do not assume permission to redistribute it. |
 | dnd5e           | standard   | latest  | PC     |                                       | The classical PC PDF from WotC for the PC for latest release (both 2014 and 2024)                      |
 |                 |            |         | NPC    |                                       | a custom PDF for NPC for latest release                                               |
 |                 | extended   | latest  | PC     |                                       | A union of the classical WotC with extended pages for equipment and spells (both 2014 and 2024)      |
